@@ -1,0 +1,38 @@
+# Build outputs
+bin/
+obj/
+publish/
+[Dd]ebug/
+[Rr]elease/
+*.dll
+*.exe
+*.pdb
+*.cache
+
+# Local scratch files
+_backup_before_ui_refresh/
+_build*.bat
+_build.done
+_build.log
+_build.log)
+_publish.bat
+_publish.log
+_publish.log)
+_selftest.log
+*.log
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+Thumbs.db
+desktop.ini
+
+# Local settings (stored under %LOCALAPPDATA%, but ignore if copied here)
+settings.json
+
+# Git
+*.orig
+*.rej
