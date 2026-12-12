@@ -26,6 +26,8 @@
 
 `publish/GaomonAnnotator.exe` 是 x64 自包含单文件版（无需安装 .NET 运行时），直接双击即可运行。
 
+也可以从 [GitHub Release v1.0.0](https://github.com/hzxhlj/GaomonAnnotator/releases/tag/v1.0.0) 下载。
+
 - 大小：51,704,074 字节
 - SHA-256：`9bb76f593e2eae40797da08d39691b1457ee8540ebbbdabe0ebb1e0e43028a01`
 
