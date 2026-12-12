@@ -36,3 +36,7 @@ settings.json
 # Git
 *.orig
 *.rej
+
+# Ship the self-contained single-file build
+!publish/
+!publish/GaomonAnnotator.exe

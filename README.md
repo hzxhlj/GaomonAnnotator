@@ -22,12 +22,27 @@
 | `Ctrl + Alt + P` | 切换鼠标模式（笔当鼠标用） |
 | `Ctrl + Alt + Q` | 退出 |
 
+## 成品下载
+
+`publish/GaomonAnnotator.exe` 是 x64 自包含单文件版（无需安装 .NET 运行时），直接双击即可运行。
+
+- 大小：51,704,074 字节
+- SHA-256：`9bb76f593e2eae40797da08d39691b1457ee8540ebbbdabe0ebb1e0e43028a01`
+
+Windows Defender / SmartScreen 可能会对未签名的单文件 exe 报警，选择「更多信息 → 仍要运行」即可。
+
 ## 构建
 
 需要 .NET 10 SDK 和 Windows：
 
 ```bash
 dotnet build GaomonAnnotator.csproj -c Release
+```
+
+生成单文件成品（输出到 `publish/`）：
+
+```bash
+dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish
 ```
 
 自检（输出位板、压感、白名单状态）：
