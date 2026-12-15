@@ -95,7 +95,7 @@ private final class AnnotationCanvas: NSView {
 
 private final class CanvasWindow: NSWindow {
     init(screen: NSScreen, canvas: AnnotationCanvas) {
-        super.init(contentRect: screen.frame, styleMask: .borderless, backing: .buffered, defer: false, screen: screen)
+        super.init(contentRect: screen.frame, styleMask: .borderless, backing: .buffered, defer: false)
         isReleasedWhenClosed = false
         backgroundColor = .clear
         isOpaque = false
@@ -335,6 +335,6 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 let application = NSApplication.shared
-let delegate = AppDelegate()
+private let delegate = AppDelegate()
 application.delegate = delegate
 application.run()
