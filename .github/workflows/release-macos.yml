@@ -26,10 +26,29 @@ jobs:
       - name: Smoke test (--check / --self-test)
         shell: bash
         run: |
-          set -euo pipefail
+          set -uo pipefail
           BIN="$RUNNER_TEMP/app-output/GaomonAnnotator.app/Contents/MacOS/GaomonAnnotator"
-          "$BIN" --check
-          "$BIN" --self-test
+          fail=0
+          for mode in --check --self-test; do
+            out=$("$BIN" "$mode" 2>&1)
+            status=$?
+            echo "=== $mode (exit $status) ==="
+            echo "$out"
+            if (( status != 0 )); then
+              fail=1
+              if [[ -z "$out" ]]; then
+                out="(no output — exit $status, possible crash)"
+              fi
+              while IFS= read -r line; do
+                [[ -z "$line" ]] && continue
+                line="${line//'%'/'%25'}"
+                line="${line//$'\r'/'%0D'}"
+                line="${line//$'\n'/'%0A'}"
+                printf '::error title=%s::%s\n' "$mode" "$line"
+              done <<<"$out"
+            fi
+          done
+          exit $fail
 
       - name: Package ZIP
         shell: bash
