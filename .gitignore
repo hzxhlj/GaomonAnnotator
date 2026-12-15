@@ -40,3 +40,6 @@ settings.json
 # Ship the self-contained single-file build
 !publish/
 !publish/GaomonAnnotator.exe
+
+# macOS app build output
+macos/build/

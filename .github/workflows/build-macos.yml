@@ -1,0 +1,43 @@
+name: Build macOS app
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "macos/**"
+      - ".github/workflows/build-macos.yml"
+      - "README.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Build universal macOS app
+        run: |
+          set -euo pipefail
+          APP_DIR="$RUNNER_TEMP/app-output"
+          mkdir -p "$APP_DIR"
+          swiftc -O -target arm64-apple-macos12.0 -framework AppKit macos/main.swift -o "$RUNNER_TEMP/GaomonAnnotator-arm64"
+          swiftc -O -target x86_64-apple-macos12.0 -framework AppKit macos/main.swift -o "$RUNNER_TEMP/GaomonAnnotator-x86_64"
+          mkdir -p "$APP_DIR/GaomonAnnotator.app/Contents/MacOS"
+          cp macos/Info.plist "$APP_DIR/GaomonAnnotator.app/Contents/Info.plist"
+          lipo -create "$RUNNER_TEMP/GaomonAnnotator-arm64" "$RUNNER_TEMP/GaomonAnnotator-x86_64" \
+            -output "$APP_DIR/GaomonAnnotator.app/Contents/MacOS/GaomonAnnotator"
+          chmod +x "$APP_DIR/GaomonAnnotator.app/Contents/MacOS/GaomonAnnotator"
+          codesign --force --deep --sign - "$APP_DIR/GaomonAnnotator.app"
+          ditto -c -k --sequesterRsrc --keepParent "$APP_DIR/GaomonAnnotator.app" \
+            "$RUNNER_TEMP/GaomonAnnotator-macos-universal.zip"
+          lipo -info "$APP_DIR/GaomonAnnotator.app/Contents/MacOS/GaomonAnnotator"
+      - name: Upload macOS app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GaomonAnnotator-macos-universal
+          path: ${{ runner.temp }}/GaomonAnnotator-macos-universal.zip
+          if-no-files-found: error
+          retention-days: 30

@@ -12,6 +12,10 @@
 - 托盘菜单：显示/隐藏工具栏、落笔自动涂写、鼠标模式、重置工具栏位置、启用原生压感、退出
 - 设置保存在 `%LOCALAPPDATA%\GaomonAnnotator\settings.json`
 
+## macOS 版本
+
+仓库另附原生 AppKit 实现，核心批注功能面向 macOS 12+。在 Mac 上安装 Xcode Command Line Tools 后运行 `./macos/build.sh`，生成支持 Apple Silicon 与 Intel 的 `macos/build/GaomonAnnotator.app`；GitHub Actions 也会在每次更新 macOS 源码后构建可下载的 ZIP 成品。构建细节、权限说明与平台差异见 [`macos/README.md`](macos/README.md)。Windows 版仍由根目录的 WinForms 项目构建；两端分别使用原生平台 API。
+
 ## 快捷键
 
 | 快捷键 | 功能 |
