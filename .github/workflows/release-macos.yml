@@ -1,0 +1,53 @@
+name: Release macOS app
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15-intel
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+
+      - name: Build universal macOS app
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP_DIR="$RUNNER_TEMP/app-output"
+          mkdir -p "$APP_DIR"
+          chmod +x macos/build.sh
+          ./macos/build.sh "$APP_DIR"
+
+      - name: Smoke test (--check / --self-test)
+        shell: bash
+        run: |
+          set -euo pipefail
+          BIN="$RUNNER_TEMP/app-output/GaomonAnnotator.app/Contents/MacOS/GaomonAnnotator"
+          "$BIN" --check
+          "$BIN" --self-test
+
+      - name: Package ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          ditto -c -k --sequesterRsrc --keepParent \
+            "$RUNNER_TEMP/app-output/GaomonAnnotator.app" \
+            "$RUNNER_TEMP/GaomonAnnotator-macos-universal.zip"
+          shasum -a 256 "$RUNNER_TEMP/GaomonAnnotator-macos-universal.zip"
+
+      - name: Attach ZIP to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes
+          gh release upload "$TAG" "$RUNNER_TEMP/GaomonAnnotator-macos-universal.zip" \
+            --repo "$GITHUB_REPOSITORY" --clobber

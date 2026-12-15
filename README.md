@@ -12,6 +12,19 @@
 - 托盘菜单：显示/隐藏工具栏、落笔自动涂写、鼠标模式、重置工具栏位置、启用原生压感、退出
 - 设置保存在 `%LOCALAPPDATA%\GaomonAnnotator\settings.json`
 
+## macOS 版本
+
+仓库另附原生 AppKit 实现（`macos/`，Swift，macOS 12+），功能与 Windows 版对照见 [`macos/README.md`](macos/README.md)：
+
+- 全屏透明置顶画布：落笔即涂写、抬笔自动鼠标穿透（驱动报笔事件时自动切换，需「输入监控」授权）
+- 笔压变宽笔迹、6 色色板与 1–40px 画笔、8–96px 笔迹/像素双橡皮、撤销/重做/清屏历史
+- 浮动工具栏（状态胶囊可拖动、色板、粗细滑块、收起）与菜单栏铅笔图标菜单
+- 快捷键：`E` / `Shift+E` / `[` `]` / `1`–`6` / `Control+Option+P` / `Control+Option+Q` / `Command+Z` 等
+
+构建走 GitHub Actions：推送 `macos/**` 相关改动后，在 Actions 的 **Build macOS app** 运行记录里下载
+`GaomonAnnotator-macos-universal` ZIP 成品（arm64 + x86_64 通用，含 `--check` / `--self-test` 冒烟测试）；
+推送 `v*` 标签会自动把 ZIP 附加到对应 Release。本机则运行 `./macos/build.sh` 生成 `macos/build/GaomonAnnotator.app`。
+
 ## 快捷键
 
 | 快捷键 | 功能 |
