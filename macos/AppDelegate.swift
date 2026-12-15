@@ -320,7 +320,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppModelDelegate, NSMe
         // 穿透模式下，别的应用收到的笔 / 鼠标事件：驱动自动切换。
         let inputMask: NSEvent.EventTypeMask = [
             .tabletProximity, .leftMouseDown, .leftMouseUp, .leftMouseDragged,
-            .mouseMoved, .scrollWheel, .rightMouseDown, .middleMouseDown
+            .mouseMoved, .scrollWheel, .rightMouseDown, .otherMouseDown
         ]
         globalInputMonitor = NSEvent.addGlobalMonitorForEvents(matching: inputMask) { [weak self] event in
             guard let self = self else { return }
@@ -353,9 +353,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppModelDelegate, NSMe
         switch event.subtype {
         case .tabletPoint:
             penLike = true
-        case .mouse:
-            penLike = (event.pointingDeviceType == .pen || event.pointingDeviceType == .eraser)
         default:
+            // 普通鼠标 / 触控板事件：仅当指向设备本身是笔时才算笔活动。
             penLike = (event.pointingDeviceType == .pen || event.pointingDeviceType == .eraser)
         }
 
@@ -373,7 +372,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppModelDelegate, NSMe
 
         switch event.type {
         case .mouseMoved, .leftMouseDown, .leftMouseDragged, .rightMouseDown,
-             .middleMouseDown, .scrollWheel:
+             .otherMouseDown, .scrollWheel:
             model.notePhysicalMouse()
         default:
             break
