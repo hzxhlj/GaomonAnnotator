@@ -31,6 +31,21 @@ compile() {
   fi
   local status=$?
   cat "$log" >&2
+  # 把编译错误转成 GitHub 注解（日志 CDN 不可读时也能拿到错误位置）。
+  local emitted=0
+  while IFS= read -r line; do
+    case "$line" in
+      *"error:"*)
+        if (( emitted < 20 )); then
+          line="${line//'%'/'%25'}"
+          line="${line//$'\r'/'%0D'}"
+          line="${line//$'\n'/'%0A'}"
+          printf '::error title=Swift %s compile::%s\n' "$arch" "$line"
+          emitted=$((emitted + 1))
+        fi
+        ;;
+    esac
+  done <"$log"
   return "$status"
 }
 
