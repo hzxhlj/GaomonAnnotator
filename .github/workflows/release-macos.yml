@@ -51,6 +51,33 @@ jobs:
           done
           exit $fail
 
+      - name: Launch test (app starts and stays alive)
+        shell: bash
+        run: |
+          set +e
+          BIN="$RUNNER_TEMP/app-output/GaomonAnnotator.app/Contents/MacOS/GaomonAnnotator"
+          "$BIN" >"$RUNNER_TEMP/launch.out" 2>&1 &
+          PID=$!
+          sleep 6
+          if kill -0 "$PID" 2>/dev/null; then
+            echo "App still running after 6s — launch OK"
+            kill "$PID" 2>/dev/null
+            wait "$PID" 2>/dev/null
+          else
+            wait "$PID"
+            status=$?
+            out=$(cat "$RUNNER_TEMP/launch.out")
+            echo "App exited early with status $status"
+            echo "$out"
+            [[ -z "$out" ]] && out="(no output — exit $status, possible crash)"
+            while IFS= read -r line; do
+              [[ -z "$line" ]] && continue
+              line="${line//'%'/'%25'}"
+              printf '::error title=Launch test::%s\n' "$line"
+            done <<<"$out"
+            exit 1
+          fi
+
       - name: Package ZIP
         shell: bash
         run: |
