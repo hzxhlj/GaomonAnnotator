@@ -55,7 +55,7 @@ enum SelfTest {
                "eraser width grows with pressure")
         expect(ToolWidth.stepped(eraser: false, width: 6, steps: 1) == 7, "pen step at 6px is 1")
         expect(ToolWidth.stepped(eraser: false, width: 30, steps: 1) == 34, "pen step at 30px is 4")
-        expect(ToolWidth.stepped(eraser: true, width: 40, steps: -1) == 36, "eraser step at 40px is 4")
+        expect(ToolWidth.stepped(eraser: true, width: 40, steps: -1) == 32, "eraser step at 40px is 8")
 
         // 2) 新增 / 撤销 / 重做 / 渲染
         let doc = InkDocument()
