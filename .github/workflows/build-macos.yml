@@ -17,14 +17,32 @@ jobs:
     runs-on: macos-15
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Build universal macOS app
+        shell: bash
         run: |
           set -euo pipefail
           APP_DIR="$RUNNER_TEMP/app-output"
           mkdir -p "$APP_DIR"
-          swiftc -O -target arm64-apple-macos12.0 -framework AppKit macos/main.swift -o "$RUNNER_TEMP/GaomonAnnotator-arm64"
-          swiftc -O -target x86_64-apple-macos12.0 -framework AppKit macos/main.swift -o "$RUNNER_TEMP/GaomonAnnotator-x86_64"
+          compile_target() {
+            local arch="$1"
+            local log="$RUNNER_TEMP/swiftc-$arch.log"
+            local output="$RUNNER_TEMP/GaomonAnnotator-$arch"
+            if swiftc -O -target "$arch-apple-macos12.0" -framework AppKit macos/main.swift -o "$output" >"$log" 2>&1; then
+              cat "$log"
+            else
+              local status=$?
+              while IFS= read -r line; do
+                line="${line//'%'/'%25'}"
+                line="${line//$'\r'/'%0D'}"
+                line="${line//$'\n'/'%0A'}"
+                printf '::error title=Swift %s compile::%s\n' "$arch" "$line"
+              done <"$log"
+              return "$status"
+            fi
+          }
+          compile_target arm64
+          compile_target x86_64
           mkdir -p "$APP_DIR/GaomonAnnotator.app/Contents/MacOS"
           cp macos/Info.plist "$APP_DIR/GaomonAnnotator.app/Contents/Info.plist"
           lipo -create "$RUNNER_TEMP/GaomonAnnotator-arm64" "$RUNNER_TEMP/GaomonAnnotator-x86_64" \
