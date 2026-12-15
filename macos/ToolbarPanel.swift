@@ -48,8 +48,8 @@ enum ToolbarIcons {
             divider.move(to: CGPoint(x: 1.8, y: -3.2))
             divider.line(to: CGPoint(x: 1.8, y: 3.2))
 
-            let transform = NSAffineTransform()
-            transform.translateX(by: 8, yBy: 8)
+            var transform = AffineTransform()
+            transform.translate(x: 8, y: 8)
             transform.rotate(byDegrees: -45)
             body.transform(using: transform)
             divider.transform(using: transform)
@@ -87,9 +87,9 @@ enum ToolbarIcons {
             head.close()
 
             if flip {
-                let transform = NSAffineTransform()
-                transform.translateX(by: 16, yBy: 0)
-                transform.scaleX(by: -1, yBy: 1)
+                var transform = AffineTransform()
+                transform.translate(x: 16, y: 0)
+                transform.scale(x: -1, y: 1)
                 body.transform(using: transform)
                 head.transform(using: transform)
             }
@@ -585,7 +585,7 @@ final class ToolbarPanel: NSPanel {
     // MARK: 拖动
 
     private func dragWindow(with event: NSEvent) {
-        guard let window = window else { return }
+        guard let window = self.window else { return }
         let startLocation = NSEvent.mouseLocation
         let startOrigin = window.frame.origin
         let size = window.frame.size
