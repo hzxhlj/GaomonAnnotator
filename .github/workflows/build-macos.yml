@@ -31,7 +31,8 @@ jobs:
       - name: Smoke test (--check / --self-test)
         shell: bash
         run: |
-          set -uo pipefail
+          # GitHub 默认给 bash 加了 -e；这里要手工检查退出码，先关掉。
+          set +e
           BIN="$RUNNER_TEMP/app-output/GaomonAnnotator.app/Contents/MacOS/GaomonAnnotator"
           fail=0
           for mode in --check --self-test; do
