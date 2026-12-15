@@ -68,6 +68,7 @@ jobs:
             echo "App still running after 6s — launch OK"
             kill "$PID" 2>/dev/null
             wait "$PID" 2>/dev/null
+            exit 0
           else
             wait "$PID"
             status=$?
