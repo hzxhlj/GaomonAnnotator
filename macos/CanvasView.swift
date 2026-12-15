@@ -41,7 +41,7 @@ final class CanvasView: NSView {
 
     private func pressure(of event: NSEvent, pen: Bool) -> CGFloat {
         guard pen, event.pressure > 0 else { return ToolWidth.mouseFallbackPressure }
-        return min(max(event.pressure, 0.02), 1)
+        return CGFloat(min(max(event.pressure, 0.02), 1))
     }
 
     override func mouseDown(with event: NSEvent) {
