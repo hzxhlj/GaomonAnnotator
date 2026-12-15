@@ -585,10 +585,9 @@ final class ToolbarPanel: NSPanel {
     // MARK: 拖动
 
     private func dragWindow(with event: NSEvent) {
-        guard let window = self.window else { return }
         let startLocation = NSEvent.mouseLocation
-        let startOrigin = window.frame.origin
-        let size = window.frame.size
+        let startOrigin = frame.origin
+        let size = frame.size
         NSCursor.closedHand.set()
         defer { NSCursor.arrow.set() }
 
@@ -602,7 +601,7 @@ final class ToolbarPanel: NSPanel {
             var origin = NSPoint(x: startOrigin.x + (location.x - startLocation.x),
                                  y: startOrigin.y + (location.y - startLocation.y))
             origin = clampToScreens(origin, size: size)
-            window.setFrameOrigin(origin)
+            setFrameOrigin(origin)
         }
         onPositionChanged?()
     }
