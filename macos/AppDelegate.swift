@@ -208,7 +208,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppModelDelegate, NSMe
     private func saveSettings() {
         saveWork?.cancel()
         saveWork = nil
-        model.capture(into: settings)
+        model.capture(into: &settings)
         if let toolbar = toolbar {
             settings.toolbarOrigin = toolbar.frame.origin
             settings.toolbarCollapsed = toolbar.collapsed

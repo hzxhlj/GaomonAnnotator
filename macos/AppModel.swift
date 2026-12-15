@@ -246,7 +246,7 @@ final class AppModel {
         notify()
     }
 
-    func capture(into settings: AppSettings) {
+    func capture(into settings: inout AppSettings) {
         settings.penColorIndex = penColorIndex
         settings.penWidth = Double(penWidth)
         settings.eraserWidth = Double(eraserWidth)
